@@ -74,7 +74,7 @@ adminRequests.get("/", async (req, res) => {
     filter.$or = [{ requestNumber: text }, { customerName: text }];
   }
   const [list, total] = await Promise.all([
-    Request.find(filter).sort("-createdAt").skip((page - 1) * 10).limit(10),
+    Request.find(filter).sort(req.query.sort === "oldest" ? "createdAt" : "-createdAt").skip((page - 1) * 10).limit(10),
     Request.countDocuments(filter),
   ]);
   res.json({ list, pages: Math.max(1, Math.ceil(total / 10)) });
